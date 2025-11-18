@@ -10,9 +10,9 @@ Para abordar el problema mencionado, se utilizó una metodología ágil que incl
 
 1. **Investigación y análisis**: Se realizó un estudio exhaustivo de las tecnologías existentes y de las mejores prácticas en el manejo de datos. Esto incluyó la revisión de literatura y la evaluación de herramientas y frameworks que podrían ser útiles.
 
-2. **Diseño de la solución**: Se diseñó una arquitectura que permite la integración de diferentes componentes, asegurando que la aplicación pueda escalar horizontalmente. Se optó por utilizar [nombre del framework o herramienta] para facilitar el desarrollo y la implementación.
+2. **Diseño de la solución**: Se diseñó una arquitectura que permite la integración de diferentes componentes, asegurando que la aplicación pueda escalar horizontalmente. Se optó por utilizar django para facilitar el desarrollo y la implementación.
 
-3. **Desarrollo**: Se implementó la solución utilizando [lenguaje de programación], siguiendo principios de programación limpia y modular. Esto asegura que el código sea mantenible y fácil de entender.
+3. **Desarrollo**: Se implementó la solución utilizando python, siguiendo principios de programación limpia y modular. Esto asegura que el código sea mantenible y fácil de entender.
 
 4. **Pruebas**: Se llevaron a cabo pruebas unitarias y de integración para garantizar que cada componente funcionara correctamente y que la solución en su conjunto cumpliera con los requisitos de rendimiento.
 
