@@ -1,0 +1,162 @@
+{% extends 'analisis_estadistico/base.html' %}
+
+{% block title %}Resultados del Análisis{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>Resultados del Análisis Estadístico</h2>
+    
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-top: 24px;">
+        <div class="stat-card">
+            <h3>Total de Datos</h3>
+            <div class="value">{{ total_datos }}</div>
+        </div>
+        
+        <div class="stat-card">
+            <h3>Tipo de Datos</h3>
+            <div class="value" style="font-size: 1.4em; text-transform: capitalize;">
+                {% if tipo_datos == 'cuantitativo' %}
+                    Cuantitativo
+                {% else %}
+                    Cualitativo
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+{% if datos_originales %}
+<div class="card">
+    <h2>Datos Ingresados (muestra)</h2>
+    <p style="color: #64748b; margin-bottom: 12px; font-size: 0.9em;">
+        Mostrando primeros {{ datos_originales|length }} de {{ total_datos }} datos
+    </p>
+    <div style="background: #f7fafc; padding: 16px; border-radius: 4px; font-family: 'Consolas', 'Monaco', monospace; font-size: 0.9em; border: 1px solid #e2e8f0;">
+        {{ datos_originales|join:", " }}
+        {% if total_datos > datos_originales|length %}...{% endif %}
+    </div>
+</div>
+{% endif %}
+
+<div class="card">
+    <h2>Tabla de Frecuencias</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Valor</th>
+                <th>Frecuencia Absoluta</th>
+                <th>Frecuencia Relativa</th>
+                <th>Frecuencia Porcentual (%)</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for fila in tabla_frecuencias %}
+            <tr>
+                <td><strong>{{ fila.valor }}</strong></td>
+                <td>{{ fila.frecuencia_absoluta }}</td>
+                <td>{{ fila.frecuencia_relativa }}</td>
+                <td>{{ fila.frecuencia_porcentual }}%</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% if tipo_datos == 'cuantitativo' %}
+<div class="card">
+    <h2>Medidas de Tendencia Central</h2>
+    <div class="stats-grid">
+        <div class="stat-card">
+            <h3>Media (Promedio)</h3>
+            <div class="value {% if not medidas_centrales.media %}null{% endif %}">
+                {% if medidas_centrales.media %}
+                    {{ medidas_centrales.media }}
+                {% else %}
+                    N/A
+                {% endif %}
+            </div>
+        </div>
+        
+        <div class="stat-card">
+            <h3>Mediana</h3>
+            <div class="value {% if not medidas_centrales.mediana %}null{% endif %}">
+                {% if medidas_centrales.mediana %}
+                    {{ medidas_centrales.mediana }}
+                {% else %}
+                    N/A
+                {% endif %}
+            </div>
+        </div>
+        
+        <div class="stat-card">
+            <h3>Moda</h3>
+            <div class="value {% if not medidas_centrales.moda %}null{% endif %}">
+                {% if medidas_centrales.moda %}
+                    {{ medidas_centrales.moda }}
+                {% else %}
+                    N/A
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <h2>Medidas de Dispersión</h2>
+    <div class="stats-grid">
+        <div class="stat-card">
+            <h3>Rango</h3>
+            <div class="value {% if not medidas_dispersion.rango %}null{% endif %}">
+                {% if medidas_dispersion.rango %}
+                    {{ medidas_dispersion.rango }}
+                {% else %}
+                    N/A
+                {% endif %}
+            </div>
+        </div>
+        
+        <div class="stat-card">
+            <h3>Desviación Estándar</h3>
+            <div class="value {% if not medidas_dispersion.desviacion_estandar %}null{% endif %}">
+                {% if medidas_dispersion.desviacion_estandar %}
+                    {{ medidas_dispersion.desviacion_estandar }}
+                {% else %}
+                    N/A
+                {% endif %}
+            </div>
+        </div>
+        
+        <div class="stat-card">
+            <h3>Varianza</h3>
+            <div class="value {% if not medidas_dispersion.varianza %}null{% endif %}">
+                {% if medidas_dispersion.varianza %}
+                    {{ medidas_dispersion.varianza }}
+                {% else %}
+                    N/A
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% else %}
+<div class="card">
+    <div class="alert alert-info">
+        <strong>Nota:</strong> Las medidas de tendencia central y dispersión solo se calculan para datos cuantitativos.
+    </div>
+</div>
+{% endif %}
+
+{% if grafico %}
+<div class="grafico-container">
+    <h2>Visualización Gráfica</h2>
+    <img src="data:image/png;base64,{{ grafico }}" alt="Gráfico estadístico">
+</div>
+{% endif %}
+
+<div style="margin-top: 40px; text-align: center; padding-top: 32px; border-top: 1px solid #e2e8f0;">
+    <a href="{% url 'analisis_estadistico:index' %}" class="btn btn-secondary" style="text-decoration: none; display: inline-block;">
+        Analizar Nuevos Datos
+    </a>
+</div>
+{% endblock %}
+

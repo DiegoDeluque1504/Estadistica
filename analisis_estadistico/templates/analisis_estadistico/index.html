@@ -1,0 +1,72 @@
+{% extends 'analisis_estadistico/base.html' %}
+
+{% block title %}Ingreso de Datos{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>Ingreso de Datos</h2>
+    <p style="margin-bottom: 24px; color: #64748b; font-size: 0.95em;">
+        Ingrese sus datos manualmente o cargue un archivo (.csv o .txt). 
+        El sistema detectará automáticamente si los datos son cualitativos o cuantitativos.
+    </p>
+    
+    <form method="post" enctype="multipart/form-data" action="{% url 'analisis_estadistico:analizar' %}">
+        {% csrf_token %}
+        
+        <div class="form-group">
+            <label for="datos">Datos Manuales:</label>
+            <textarea id="datos" name="datos" rows="8" 
+                placeholder="Ingrese los datos separados por comas o saltos de línea. Ejemplo: 85, 90, 78, 92, 88"></textarea>
+        </div>
+        
+        <div class="form-group">
+            <label>Separador (para datos manuales):</label>
+            <select name="separador">
+                <option value=",">Coma (,)</option>
+                <option value=";">Punto y coma (;)</option>
+                <option value=" ">Espacio</option>
+                <option value="\t">Tabulador</option>
+            </select>
+        </div>
+        
+        <div class="divider"></div>
+        
+        <div class="form-group">
+            <label>O cargar desde archivo:</label>
+            <div class="file-input-wrapper">
+                <label for="archivo" class="file-input-label">
+                    Seleccionar archivo (.csv o .txt)
+                </label>
+                <input type="file" id="archivo" name="archivo" accept=".csv,.txt" 
+                    onchange="document.querySelector('.file-input-label').textContent = this.files[0] ? this.files[0].name : 'Seleccionar archivo (.csv o .txt)'">
+            </div>
+        </div>
+        
+        <div style="margin-top: 32px;">
+            <button type="submit" class="btn">Analizar Datos</button>
+        </div>
+    </form>
+</div>
+
+<div class="card">
+    <h2>Información del Sistema</h2>
+    <div class="info-section">
+        <h3>Funcionamiento</h3>
+        <ul>
+            <li><strong>Detección automática:</strong> El sistema identifica si los datos son cualitativos o cuantitativos.</li>
+            <li><strong>Tabla de frecuencias:</strong> Muestra frecuencia absoluta, relativa y porcentual.</li>
+            <li><strong>Medidas de tendencia central:</strong> Calcula media, mediana y moda (para datos cuantitativos).</li>
+            <li><strong>Medidas de dispersión:</strong> Calcula rango, desviación estándar y varianza (para datos cuantitativos).</li>
+            <li><strong>Visualizaciones:</strong> Genera histogramas, gráficos de barras o circulares según el tipo de datos.</li>
+        </ul>
+        
+        <h3>Ejemplos de formato</h3>
+        <p style="margin-bottom: 8px; color: #4a5568;"><strong>Datos cuantitativos:</strong></p>
+        <code>85, 90, 78, 92, 88, 85, 91, 87, 89, 86</code>
+        
+        <p style="margin-top: 20px; margin-bottom: 8px; color: #4a5568;"><strong>Datos cualitativos:</strong></p>
+        <code>Rojo, Azul, Verde, Rojo, Azul, Amarillo, Verde, Rojo</code>
+    </div>
+</div>
+{% endblock %}
+
